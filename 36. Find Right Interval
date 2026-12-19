@@ -1,0 +1,37 @@
+class Solution {
+    public int[] findRightInterval(int[][] intervals) {
+
+        ArrayList<Integer> right = new ArrayList<>();
+
+        for (int i = 0; i < intervals.length; i++) {
+
+            int minIndex = Integer.MAX_VALUE;
+            int minAns = Integer.MAX_VALUE;
+
+            for (int j = 0; j < intervals.length; j++) {
+
+                if (intervals[j][0] >= intervals[i][1]) {
+
+                    if (minAns > intervals[j][0]) {
+                        minAns = intervals[j][0];
+                        minIndex = j;
+                    }
+                }
+            }
+
+            if (minIndex == Integer.MAX_VALUE) {
+                right.add(-1);
+            } else {
+                right.add(minIndex);
+            }
+        }
+
+        int[] ans = new int[right.size()];
+
+        for (int i = 0; i < ans.length; i++) {
+            ans[i] = right.get(i);
+        }
+
+        return ans;
+    }
+}
